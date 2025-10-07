@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}{{game.name}} - Games.ru{% endblock title %}
+
+{% block content %}
+<h1>{{game.name}}</h1>
+<div class="game_container">
+    <div class="left_col">
+        <img class="game_image" src="{{ game.image.url }}" alt="">
+    </div>
+    <div class="right_col">
+        {% for genre in game.genres.all %}
+            <a class="genre" href="{% url 'genre' slug=genre.slug %}">{{genre.name}}</a>
+        {% endfor %}
+
+        <div class="reviews_block">
+
+            {% for review in game.review_set.all %}
+
+                <div class="review_body">
+
+                    <h3>{{ review.author }}</h3><p class="date_review">{{ review.date }}</p>
+                    <p>{{ review.text }}</p>
+                    <p>{{ review.rating }}</p>
+                </div>
+            
+            {% endfor %}
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form }}
+                <button type="submit">Submit Review</button>
+            </form>
+            
+        </div>
+
+    </div>
+</div>
+    
+{% endblock content %}

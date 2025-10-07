@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Genres Games.ru{% endblock title %}
+
+{% block content %}
+<div class="games_shop">
+    {% for genre in genres %}
+    <a href="{% url 'genre' slug=genre.slug %}">
+        <div class="game_border">
+            <h3>{{genre.name}}</h3>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endblock content %}

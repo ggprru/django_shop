@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" type="text/css">
+</head>
+<body>
+    <div class="header">
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">{{user}}, выйти</button>
+                <a href="{% url 'password_change' %}">Сменить пароль</a>
+                
+            </form>
+            <a href="{% url 'profile' user.id %}">Профиль</a>
+            <p>ssss{{user.profile.avatar}}</p>
+        {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+            <a href="{% url 'signup' %}">Регистрация</a>
+            <a href="{% url 'password_reset' %}">Забыли пароль</a>
+        {% endif %}
+        <a href="/admin">AdminPanel</a>
+    </div>
+    
+    {% block content %}
+    
+    {% endblock content %}
+</body>
+</html>
